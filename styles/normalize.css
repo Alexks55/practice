@@ -116,7 +116,6 @@ main {
 }
 
 .leave-request-btn {
-    display: inline-block;
     background-color: #2E6EFF;
     color: #fff;
     width: 149px;
@@ -128,6 +127,7 @@ main {
     border-radius: 5px;
     white-space: nowrap;
     margin-top: 30px;
+    text-decoration: none;
 }
 
 .hero-image {
