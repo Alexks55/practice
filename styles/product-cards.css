@@ -66,6 +66,21 @@
     font-size: 20px;
     font-weight: 600;
     color: #FE753F;
+    margin-bottom: 47px;
+}
+
+.product-card-button {
+    background-color: #2E6EFF;
+    color: #fff;
+    width: 149px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border-radius: 5px;
+    white-space: nowrap;
+    text-decoration: none;
 }
 
 .product-card-address {
