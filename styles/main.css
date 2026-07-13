@@ -72,3 +72,43 @@ nav a:hover {
     border-radius: 5px;
     white-space: nowrap;
 }
+
+main {
+    padding: 4rem 0;
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 104px;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.hero-title {
+    font-size: 61px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
