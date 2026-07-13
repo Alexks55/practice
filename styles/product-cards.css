@@ -26,7 +26,7 @@
 
 .product-card {
     width: 362px;
-    height: 630px;
+    height: 553px;
     border-radius: 20px;
     overflow: hidden;
     background-color: #fff;
@@ -66,13 +66,13 @@
     font-size: 20px;
     font-weight: 600;
     color: #FE753F;
-    margin-bottom: 47px;
 }
 
 .product-card-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 47px;
 }
 
 .product-card-button {
