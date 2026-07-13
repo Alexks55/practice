@@ -61,3 +61,51 @@
     font-weight: 600;
     color: #FE753F;
 }
+
+.product-card-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.product-card-address-icon {
+    width: 14px;
+    height: 15px;
+}
+
+.product-card-features {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.product-card-feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.product-card-feature-icon {
+    width: 13px;
+    height: 15px;
+}
+
+.product-card-feature-bath .product-card-feature-icon {
+    width: 14px;
+    height: 15px;
+}
+
+.product-card-feature-kitchen .product-card-feature-icon {
+    width: 13px;
+    height: 15px;
+}
+
+.product-card-feature-bedroom .product-card-feature-icon {
+    width: 17px;
+    height: 13px;
+}
