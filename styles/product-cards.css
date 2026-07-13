@@ -47,6 +47,8 @@
 
 .product-card-info {
     padding: 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-card-title {
@@ -72,7 +74,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 47px;
+    margin-top: auto;
 }
 
 .product-card-button {
