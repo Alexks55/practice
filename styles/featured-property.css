@@ -45,6 +45,7 @@
 
 .featured-property-image {
     position: relative;
+    z-index: 1;
 }
 
 .featured-property-img {
@@ -52,6 +53,7 @@
     height: 548px;
     object-fit: cover;
     display: block;
+    z-index: 1;
 }
 
 .featured-property-benefits-left,
@@ -108,10 +110,4 @@
     color: #666;
     margin: 0;
     text-align: left;
-}
-
-.benefit-card-icon svg {
-    width: 24px;
-    height: 24px;
-    fill: #fff;
 }
