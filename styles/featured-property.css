@@ -36,7 +36,9 @@
     position: relative;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     margin-top: 188px;
+    gap: 30px;
 }
 
 .featured-property-image {
@@ -53,31 +55,20 @@
 }
 
 .featured-property-benefits {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 30px;
-}
-
-.featured-property-benefits-left,
-.featured-property-benefits-right {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    justify-content: space-between;
-    width: 362px;
+    position: absolute;
+    top: 0;
+    height: 100%;
 }
 
 .featured-property-benefits-left {
-    left: 0;
+    left: -362px - 30px;
 }
 
 .featured-property-benefits-right {
-    right: 0;
+    right: -362px - 30px;
 }
 
 .benefit-card {
@@ -87,9 +78,43 @@
     border: 1px solid #ddd;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
-    padding-top: 30px;
+    padding: 30px 0 0 30px;
+}
+
+.benefit-card-icon {
+    width: 46px;
+    height: 46px;
+    background-color: #FE753F;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.benefit-card-icon img {
+    width: 24px;
+    height: 24px;
+}
+
+.benefit-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #000;
+    margin: 0 0 8px 0;
+    text-align: left;
+}
+
+.benefit-card-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+    text-align: left;
 }
 
 .benefit-card-icon {
