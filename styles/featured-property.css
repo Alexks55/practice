@@ -65,14 +65,15 @@
     flex-shrink: 0;
     position: absolute;
     bottom: 0;
+    top: auto;
 }
 
 .featured-property-benefits-left {
-    left: 362px;
+    left: calc(362px + 30px);
 }
 
 .featured-property-benefits-right {
-    right: 362px;
+    right: calc(362px + 30px);
 }
 
 .benefit-card {
