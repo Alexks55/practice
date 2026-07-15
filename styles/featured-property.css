@@ -64,16 +64,14 @@
     gap: 30px;
     flex-shrink: 0;
     position: absolute;
-    top: 50%;
+    bottom: 0;
 }
 
 .featured-property-benefits-left {
-    transform: translateY(calc(-50% + 137px));
     left: 362px;
 }
 
 .featured-property-benefits-right {
-    transform: translateY(calc(-50% + 137px));
     right: 362px;
 }
 
