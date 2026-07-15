@@ -32,10 +32,17 @@
     margin-bottom: 0;
 }
 
-.featured-property-image {
-    margin-top: 188px;
+.featured-property-wrapper {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 188px;
+}
+
+.featured-property-image {
+    position: relative;
+    z-index: 1;
 }
 
 .featured-property-img {
@@ -43,13 +50,12 @@
     height: 548px;
     object-fit: cover;
     display: block;
+    z-index: 1;
 }
 
 .featured-property-benefits {
     display: flex;
-    justify-content: center;
     gap: 30px;
-    margin-top: 30px;
 }
 
 .featured-property-benefits-left,
@@ -57,6 +63,7 @@
     display: flex;
     flex-direction: column;
     gap: 30px;
+    justify-content: space-between;
 }
 
 .benefit-card {
@@ -65,16 +72,17 @@
     background-color: #fff;
     border: 1px solid #ddd;
     display: flex;
-    align-items: center;
-    justify-content: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 30px;
 }
 
 .benefit-card-icon {
     width: 46px;
     height: 46px;
     background-color: #FE753F;
-    border-radius: 50%;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
