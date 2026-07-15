@@ -4,7 +4,6 @@
     margin-top: 140px;
     width: 100%;
     clear: both;
-    overflow-x: hidden;
 }
 
 .featured-property-content {
@@ -37,13 +36,12 @@
     position: relative;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-end;
     margin-top: 188px;
     gap: 30px;
 }
 
 .featured-property-image {
-    position: relative;
     z-index: 1;
 }
 
@@ -55,20 +53,14 @@
     z-index: 1;
 }
 
-.featured-property-benefits {
+.featured-property-benefits-left,
+.featured-property-benefits-right {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    position: absolute;
-    top: 0;
-}
-
-.featured-property-benefits-left {
-    left: -392px;
-}
-
-.featured-property-benefits-right {
-    right: -392px;
+    width: 362px;
+    position: relative;
+    z-index: 2;
 }
 
 .benefit-card {
@@ -115,10 +107,4 @@
     color: #666;
     margin: 0;
     text-align: left;
-}
-
-.benefit-card-icon svg {
-    width: 24px;
-    height: 24px;
-    fill: #fff;
 }
