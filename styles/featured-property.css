@@ -33,10 +33,9 @@
 }
 
 .featured-property-wrapper {
+    position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 30px;
     margin-top: 188px;
 }
 
@@ -54,8 +53,14 @@
 }
 
 .featured-property-benefits {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
-    gap: 30px;
+    justify-content: space-between;
+    padding: 0 30px;
 }
 
 .featured-property-benefits-left,
@@ -64,6 +69,15 @@
     flex-direction: column;
     gap: 30px;
     justify-content: space-between;
+    width: 362px;
+}
+
+.featured-property-benefits-left {
+    left: 0;
+}
+
+.featured-property-benefits-right {
+    right: 0;
 }
 
 .benefit-card {
