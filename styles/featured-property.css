@@ -44,7 +44,7 @@
 }
 
 .featured-property-image {
-    z-index: 1;
+    position: relative;
 }
 
 .featured-property-img {
@@ -52,7 +52,6 @@
     height: 548px;
     object-fit: cover;
     display: block;
-    z-index: 1;
 }
 
 .featured-property-benefits-left,
@@ -61,6 +60,8 @@
     flex-direction: column;
     gap: 30px;
     width: 362px;
+    position: relative;
+    z-index: 2;
 }
 
 .benefit-card {
