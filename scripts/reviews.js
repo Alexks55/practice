@@ -6,17 +6,14 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentIndex = 0;
     const cardsPerSlide = 2;
     const slideWidth = 558 + 30;
+    const containerWidth = 1188;
     
     function updateSlider() {
         const startIdx = currentIndex * cardsPerSlide;
         const endIdx = startIdx + cardsPerSlide;
         
         reviewCards.forEach((card, index) => {
-            if (index >= startIdx && index < endIdx) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
+            card.style.display = 'block';
         });
         
         const offset = -currentIndex * slideWidth;
@@ -63,10 +60,12 @@ document.addEventListener('DOMContentLoaded', function() {
     let isDragging = false;
     let startX = 0;
     let currentX = 0;
+    let initialOffset = 0;
 
     reviewsSlider.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
+        initialOffset = parseInt(reviewsSlider.style.transform.replace('translateX(', '').replace('px)', '') || 0);
         reviewsSlider.style.cursor = 'grabbing';
     });
 
@@ -75,9 +74,8 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         currentX = e.clientX;
         const diff = currentX - startX;
-        const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
-        const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
-        reviewsSlider.style.transform = `translateX(${currentOffset + diff}px)`;
+        const newOffset = initialOffset + diff;
+        reviewsSlider.style.transform = `translateX(${newOffset}px)`;
         startX = currentX;
     });
 
@@ -89,13 +87,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
         
-        const threshold = slideWidth / 2;
+        const currentSlideIndex = Math.abs(currentOffset) / slideWidth;
+        const roundedIndex = Math.round(currentSlideIndex);
         
-        if (currentOffset > threshold) {
-            prevSlide();
-        } else if (currentOffset < -threshold) {
-            nextSlide();
+        if (roundedIndex >= 0 && roundedIndex < getSlideCount()) {
+            currentIndex = roundedIndex;
+            updateSlider();
+        } else if (currentOffset < 0) {
+            currentIndex = getSlideCount() - 1;
+            updateSlider();
         } else {
+            currentIndex = 0;
             updateSlider();
         }
     });

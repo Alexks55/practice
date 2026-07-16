@@ -26,10 +26,11 @@
 }
 
 .reviews-container {
-  max-width: 1200px;
+  max-width: 1188px;
   margin: 0 auto;
   overflow: hidden;
   position: relative;
+  width: 100%;
 }
 
 .reviews-slider {
