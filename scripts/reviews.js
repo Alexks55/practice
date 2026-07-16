@@ -54,23 +54,21 @@ document.addEventListener('DOMContentLoaded', function() {
     let startX = 0;
     let currentX = 0;
     let initialOffset = 0;
-    let draggedOffset = 0;
 
     reviewsSlider.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         initialOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
-        draggedOffset = initialOffset;
         reviewsSlider.style.cursor = 'grabbing';
     });
 
     document.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
+        e.preventDefault();
         currentX = e.clientX;
         const diff = currentX - startX;
-        draggedOffset = initialOffset + diff;
-        reviewsSlider.style.transform = `translateX(${draggedOffset}px)`;
+        reviewsSlider.style.transform = `translateX(${initialOffset + diff}px)`;
         startX = currentX;
     });
 
@@ -79,11 +77,14 @@ document.addEventListener('DOMContentLoaded', function() {
         isDragging = false;
         reviewsSlider.style.cursor = 'grab';
         
+        const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
+        const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
+        
         const threshold = slideStep / 2;
         
-        if (draggedOffset < initialOffset - threshold) {
+        if (currentOffset < initialOffset - threshold) {
             nextSlide();
-        } else if (draggedOffset > initialOffset + threshold) {
+        } else if (currentOffset > initialOffset + threshold) {
             prevSlide();
         } else {
             updateSlider();

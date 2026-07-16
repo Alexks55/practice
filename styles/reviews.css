@@ -26,15 +26,21 @@
 }
 
 .reviews-container {
-  width: 1188px;
+  width: 100%;
   margin: 0 auto;
+  position: relative;
+}
+
+.reviews-wrapper {
+  width: 1188px;
   overflow: hidden;
   position: relative;
+  margin: 0 auto;
 }
 
 .reviews-slider {
   display: flex;
-  transition: transform 0.5s ease;
+  transition: none;
   width: max-content;
 }
 
