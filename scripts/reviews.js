@@ -1,24 +1,20 @@
 document.addEventListener('DOMContentLoaded', function() {
     const reviewsSlider = document.querySelector('.reviews-slider');
-    const reviewCards = document.querySelectorAll('.review-card');
+    const reviewCards = Array.from(document.querySelectorAll('.review-card'));
     const dots = document.querySelectorAll('.review-dot');
     
     let currentIndex = 0;
     const cardsPerSlide = 2;
     const slideWidth = 558 + 30;
-    let isDragging = false;
-    let startX = 0;
-    let currentX = 0;
-    let originalDisplay = [];
-
+    
     function updateSlider() {
+        const startIdx = currentIndex * cardsPerSlide;
+        const endIdx = startIdx + cardsPerSlide;
+        
         reviewCards.forEach((card, index) => {
-            if (index >= currentIndex * cardsPerSlide && index < (currentIndex + 1) * cardsPerSlide) {
-                card.classList.add('active');
-                originalDisplay[index] = 'block';
+            if (index >= startIdx && index < endIdx) {
+                card.style.display = 'block';
             } else {
-                card.classList.remove('active');
-                originalDisplay[index] = card.style.display;
                 card.style.display = 'none';
             }
         });
@@ -64,6 +60,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+
     reviewsSlider.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
@@ -72,13 +72,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
-        
         e.preventDefault();
         currentX = e.clientX;
         const diff = currentX - startX;
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
-        
         reviewsSlider.style.transform = `translateX(${currentOffset + diff}px)`;
         startX = currentX;
     });
@@ -103,6 +101,5 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     reviewsSlider.style.cursor = 'grab';
-    
     updateSlider();
 });
