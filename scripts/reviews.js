@@ -64,7 +64,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
-        e.preventDefault();
         currentX = e.clientX;
         const diff = currentX - startX;
         const newOffset = initialOffset + diff;
@@ -80,16 +79,17 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
         
-        const currentSlideIndex = Math.round(Math.abs(currentOffset) / (slideWidth * cardsPerSlide));
+        const threshold = slideWidth * cardsPerSlide / 2;
         
-        if (currentSlideIndex >= 0 && currentSlideIndex < getSlideCount()) {
-            currentIndex = currentSlideIndex;
-            updateSlider();
-        } else if (currentOffset < 0) {
-            currentIndex = getSlideCount() - 1;
-            updateSlider();
+        if (currentOffset < -threshold) {
+            nextSlide();
+        } else if (currentOffset > threshold) {
+            prevSlide();
         } else {
-            currentIndex = 0;
+            const currentSlideIndex = Math.round(Math.abs(currentOffset) / (slideWidth * cardsPerSlide));
+            if (currentSlideIndex >= 0 && currentSlideIndex < getSlideCount()) {
+                currentIndex = currentSlideIndex;
+            }
             updateSlider();
         }
     });
