@@ -55,24 +55,24 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentX = 0;
     let initialOffset = 0;
 
-    reviewsSlider.addEventListener('mousedown', (e) => {
+    const onStart = (e) => {
         isDragging = true;
-        startX = e.clientX;
+        startX = e.clientX || e.touches[0].clientX;
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         initialOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
         reviewsSlider.style.cursor = 'grabbing';
-    });
+    };
 
-    document.addEventListener('mousemove', (e) => {
+    const onMove = (e) => {
         if (!isDragging) return;
         e.preventDefault();
-        currentX = e.clientX;
+        currentX = e.clientX || e.touches[0].clientX;
         const diff = currentX - startX;
         reviewsSlider.style.transform = `translateX(${initialOffset + diff}px)`;
         startX = currentX;
-    });
+    };
 
-    document.addEventListener('mouseup', () => {
+    const onEnd = (e) => {
         if (!isDragging) return;
         isDragging = false;
         reviewsSlider.style.cursor = 'grab';
@@ -89,7 +89,15 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             updateSlider();
         }
-    });
+    };
+
+    reviewsSlider.addEventListener('mousedown', onStart);
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onEnd);
+    
+    reviewsSlider.addEventListener('touchstart', onStart);
+    document.addEventListener('touchmove', onMove);
+    document.addEventListener('touchend', onEnd);
 
     reviewsSlider.style.cursor = 'grab';
     updateSlider();
