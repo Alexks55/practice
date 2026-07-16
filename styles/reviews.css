@@ -26,11 +26,10 @@
 }
 
 .reviews-container {
-  max-width: 1188px;
+  width: 1188px;
   margin: 0 auto;
   overflow: hidden;
   position: relative;
-  width: 100%;
 }
 
 .reviews-slider {
@@ -48,6 +47,12 @@
   margin-right: 30px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
+  position: relative;
+}
+
+.reviews-wrapper {
+  width: 1188px;
+  overflow: hidden;
   position: relative;
 }
 
@@ -110,5 +115,5 @@
 }
 
 .review-dot.active {
-  background-color: #FE753F;
+  background-color: #007BFF;
 }

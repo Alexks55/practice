@@ -6,17 +6,9 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentIndex = 0;
     const cardsPerSlide = 2;
     const slideWidth = 558 + 30;
-    const containerWidth = 1188;
     
     function updateSlider() {
-        const startIdx = currentIndex * cardsPerSlide;
-        const endIdx = startIdx + cardsPerSlide;
-        
-        reviewCards.forEach((card, index) => {
-            card.style.display = 'block';
-        });
-        
-        const offset = -currentIndex * slideWidth;
+        const offset = -currentIndex * slideWidth * cardsPerSlide;
         reviewsSlider.style.transform = `translateX(${offset}px)`;
         
         dots.forEach((dot, index) => {
@@ -65,7 +57,8 @@ document.addEventListener('DOMContentLoaded', function() {
     reviewsSlider.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
-        initialOffset = parseInt(reviewsSlider.style.transform.replace('translateX(', '').replace('px)', '') || 0);
+        const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
+        initialOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
         reviewsSlider.style.cursor = 'grabbing';
     });
 
@@ -87,11 +80,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
         
-        const currentSlideIndex = Math.abs(currentOffset) / slideWidth;
-        const roundedIndex = Math.round(currentSlideIndex);
+        const currentSlideIndex = Math.round(Math.abs(currentOffset) / (slideWidth * cardsPerSlide));
         
-        if (roundedIndex >= 0 && roundedIndex < getSlideCount()) {
-            currentIndex = roundedIndex;
+        if (currentSlideIndex >= 0 && currentSlideIndex < getSlideCount()) {
+            currentIndex = currentSlideIndex;
             updateSlider();
         } else if (currentOffset < 0) {
             currentIndex = getSlideCount() - 1;
