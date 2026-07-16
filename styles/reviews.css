@@ -56,12 +56,6 @@
   position: relative;
 }
 
-.reviews-wrapper {
-  width: 1188px;
-  overflow: hidden;
-  position: relative;
-}
-
 .review-avatar {
   width: 60px;
   height: 60px;
