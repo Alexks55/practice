@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     function updateSlider() {
         const offset = -currentIndex * slideStep;
+        reviewsSlider.style.transition = 'transform 0.5s ease';
         reviewsSlider.style.transform = `translateX(${offset}px)`;
         
         dots.forEach((dot, index) => {
@@ -64,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!isDragging) return;
         e.preventDefault();
         currentX = e.clientX;
+        reviewsSlider.style.transition = 'none';
         reviewsSlider.style.transform = `translateX(${initialOffset + (currentX - startX)}px)`;
     });
 
