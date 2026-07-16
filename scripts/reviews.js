@@ -6,9 +6,10 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentIndex = 0;
     const cardsPerSlide = 2;
     const slideWidth = 558 + 30;
+    const slideStep = slideWidth * cardsPerSlide;
     
     function updateSlider() {
-        const offset = -currentIndex * slideWidth * cardsPerSlide;
+        const offset = -currentIndex * slideStep;
         reviewsSlider.style.transform = `translateX(${offset}px)`;
         
         dots.forEach((dot, index) => {
@@ -53,12 +54,14 @@ document.addEventListener('DOMContentLoaded', function() {
     let startX = 0;
     let currentX = 0;
     let initialOffset = 0;
+    let draggedOffset = 0;
 
     reviewsSlider.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
         const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
         initialOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
+        draggedOffset = initialOffset;
         reviewsSlider.style.cursor = 'grabbing';
     });
 
@@ -66,8 +69,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!isDragging) return;
         currentX = e.clientX;
         const diff = currentX - startX;
-        const newOffset = initialOffset + diff;
-        reviewsSlider.style.transform = `translateX(${newOffset}px)`;
+        draggedOffset = initialOffset + diff;
+        reviewsSlider.style.transform = `translateX(${draggedOffset}px)`;
         startX = currentX;
     });
 
@@ -76,20 +79,13 @@ document.addEventListener('DOMContentLoaded', function() {
         isDragging = false;
         reviewsSlider.style.cursor = 'grab';
         
-        const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
-        const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
+        const threshold = slideStep / 2;
         
-        const threshold = slideWidth * cardsPerSlide / 2;
-        
-        if (currentOffset < -threshold) {
+        if (draggedOffset < initialOffset - threshold) {
             nextSlide();
-        } else if (currentOffset > threshold) {
+        } else if (draggedOffset > initialOffset + threshold) {
             prevSlide();
         } else {
-            const currentSlideIndex = Math.round(Math.abs(currentOffset) / (slideWidth * cardsPerSlide));
-            if (currentSlideIndex >= 0 && currentSlideIndex < getSlideCount()) {
-                currentIndex = currentSlideIndex;
-            }
             updateSlider();
         }
     });
