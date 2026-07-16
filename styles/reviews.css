@@ -48,11 +48,6 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
   position: relative;
-  display: none;
-}
-
-.review-card.active {
-  display: block;
 }
 
 .review-avatar {
