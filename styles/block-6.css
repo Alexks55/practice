@@ -1,0 +1,64 @@
+.block-6 {
+    padding: 70px 206px 0 230px;
+    background: url('.gigacode_vsc/img/bg.png') no-repeat center center;
+    background-size: cover;
+}
+
+.block-6-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.block-6-title {
+    font-size: 44px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.block-6-subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 70px;
+}
+
+.block-6-form {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.block-6-input {
+    width: 743px;
+    height: 70px;
+    padding: 0 30px 0 0;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+.block-6-input::placeholder {
+    color: #999;
+}
+
+.block-6-button {
+    width: 150px;
+    height: 70px;
+    background-color: #2E6EFF;
+    color: #fff;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.block-6-button:hover {
+    background-color: #1a5aff;
+}
