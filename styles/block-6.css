@@ -1,12 +1,14 @@
 .block-6 {
-    padding: 70px 206px 0 230px;
-    background: url('.gigacode_vsc/img/bg.png') no-repeat center center;
-    background-size: cover;
+    padding: 70px 228px 0 228px;
 }
 
 .block-6-content {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 228px;
+    height: 403px;
+    background: url('../.gigacode_vsc/img/bg.png') no-repeat center center;
+    background-size: cover;
 }
 
 .block-6-title {
