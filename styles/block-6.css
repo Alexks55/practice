@@ -16,6 +16,7 @@
     font-weight: 500;
     color: #fff;
     margin-bottom: 15px;
+    text-align: center;
 }
 
 .block-6-subtitle {
@@ -24,6 +25,7 @@
     line-height: 1.6;
     color: #fff;
     margin-bottom: 70px;
+    text-align: center;
 }
 
 .block-6-form {
@@ -40,7 +42,7 @@
     height: 70px;
     padding: 0 30px 0 0;
     border: none;
-    border-radius: 5px 0 0 5px;
+    border-radius: 12px 0 0 12px;
     font-size: 16px;
     font-family: 'Poppins', sans-serif;
     outline: none;
@@ -48,6 +50,7 @@
 
 .block-6-input::placeholder {
     color: #999;
+    padding-left: 30px;
 }
 
 .block-6-button {
@@ -56,13 +59,13 @@
     background-color: #2E6EFF;
     color: #fff;
     border: none;
-    border-radius: 0 5px 5px 0;
+    border-radius: 7px 7px 7px 7px;
     font-size: 16px;
     font-weight: 600;
     font-family: 'Poppins', sans-serif;
     cursor: pointer;
     transition: background-color 0.3s;
-    margin: 7px 7px 0 0;
+    margin: 7px 7px 7px 7px;
 }
 
 .block-6-button:hover {
