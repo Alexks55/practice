@@ -1,5 +1,5 @@
 .block-6 {
-    padding: 70px 206px 0 230px;
+    padding: 70px 206px 72px 230px;
 }
 
 .block-6-content {
@@ -42,7 +42,7 @@
     height: 70px;
     padding: 0 30px 0 0;
     border: none;
-    border-radius: 12px 0 0 12px;
+    border-radius: 5px 0 0 5px;
     font-size: 16px;
     font-family: 'Poppins', sans-serif;
     outline: none;
@@ -50,7 +50,6 @@
 
 .block-6-input::placeholder {
     color: #999;
-    padding-left: 30px;
 }
 
 .block-6-button {
@@ -59,13 +58,13 @@
     background-color: #2E6EFF;
     color: #fff;
     border: none;
-    border-radius: 7px 7px 7px 7px;
+    border-radius: 0 5px 5px 0;
     font-size: 16px;
     font-weight: 600;
     font-family: 'Poppins', sans-serif;
     cursor: pointer;
     transition: background-color 0.3s;
-    margin: 7px 7px 7px 7px;
+    margin: 7px 7px 0 0;
 }
 
 .block-6-button:hover {
