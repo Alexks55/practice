@@ -49,8 +49,8 @@
 }
 
 .block-6-button {
-    width: 150px;
-    height: 70px;
+    width: 162px;
+    height: 56px;
     background-color: #2E6EFF;
     color: #fff;
     border: none;
@@ -60,7 +60,6 @@
     font-family: 'Poppins', sans-serif;
     cursor: pointer;
     transition: background-color 0.3s;
-    margin: 7px 7px 0 0;
 }
 
 .block-6-button:hover {
