@@ -136,6 +136,7 @@
     font-size: 28px;
     font-weight: 600;
     margin-bottom: 32px;
+    text-align: center;
 }
 
 .modal-overlay .block-6-input {
@@ -145,17 +146,11 @@
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     box-sizing: border-box;
+    text-align: left;
 }
 
 .modal-overlay .block-6-input.phone-input {
-    direction: ltr;
-    text-align: right;
-}
-
-.modal-overlay .block-6-input.phone-input::placeholder {
-    color: #999;
-    opacity: 1;
-    text-align: right;
+    text-align: left;
 }
 
 .modal-overlay .block-6-button {
@@ -174,12 +169,13 @@
     font-weight: 500;
     color: #030A1B;
     margin-bottom: 8px;
-    margin-left: 4px;
+    text-align: center;
 }
 
 .modal-overlay .block-6-input::placeholder {
     color: #999;
     opacity: 1;
+    text-align: left;
 }
 
 .modal-actions {
@@ -220,6 +216,7 @@
     color: #030A1B;
     margin-bottom: 16px;
     cursor: pointer;
+    text-align: center;
 }
 
 .modal-checkbox {
