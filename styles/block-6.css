@@ -135,3 +135,23 @@
     font-weight: 600;
     margin-bottom: 32px;
 }
+
+.modal-overlay .block-6-input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.modal-overlay .block-6-button {
+    width: 100%;
+    margin: 0;
+}
+
+.modal-overlay .block-6-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
