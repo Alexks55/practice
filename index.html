@@ -364,16 +364,28 @@
     <div class="modal-overlay" id="modal-overlay">
         <div class="modal">
             <div class="modal-content">
-                <h3 class="modal-title">Contact Us</h3>
+                <h3 class="modal-title">Leave a request and we will call you soon</h3>
                 <button class="modal-close" id="modal-close">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18 6L6 18M6 6L18 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
                 <form class="block-6-form">
-                    <input type="text" class="block-6-input" placeholder="Your name" required>
+                    <label class="modal-label">Enter name</label>
+                    <input type="text" class="block-6-input" placeholder="Enter name" required>
+                    <label class="modal-label">Enter phone</label>
+                    <input type="tel" class="block-6-input phone-input" placeholder="+7 (___) ___-__-__" required maxlength="18">
+                    <label class="modal-label">Enter email address</label>
                     <input type="email" class="block-6-input" placeholder="Enter email address" required>
-                    <textarea class="block-6-input" placeholder="Message" rows="4" style="resize: vertical; height: auto;"></textarea>
+                    <div class="modal-actions">
+                        <button type="button" class="modal-action-button" data-type="buy"></button>
+                        <button type="button" class="modal-action-button" data-type="rent"></button>
+                        <button type="button" class="modal-action-button" data-type="sell"></button>
+                    </div>
+                    <label class="modal-checkbox-label">
+                        <input type="checkbox" class="modal-checkbox">
+                        <span class="checkbox-text">I agree to privacy policy</span>
+                    </label>
                     <button type="submit" class="block-6-button">Send</button>
                 </form>
             </div>

@@ -147,6 +147,17 @@
     box-sizing: border-box;
 }
 
+.modal-overlay .block-6-input.phone-input {
+    direction: ltr;
+    text-align: right;
+}
+
+.modal-overlay .block-6-input.phone-input::placeholder {
+    color: #999;
+    opacity: 1;
+    text-align: right;
+}
+
 .modal-overlay .block-6-button {
     width: 100%;
     margin: 0;
@@ -156,4 +167,69 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.modal-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #030A1B;
+    margin-bottom: 8px;
+    margin-left: 4px;
+}
+
+.modal-overlay .block-6-input::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.modal-action-button {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    background-color: #2E6EFF;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    flex-shrink: 0;
+    opacity: 0.3;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-action-button:hover {
+    opacity: 0.6;
+}
+
+.modal-action-button.active {
+    opacity: 1;
+}
+
+.modal-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #030A1B;
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+.modal-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #2E6EFF;
+    cursor: pointer;
+}
+
+.checkbox-text {
+    font-size: 14px;
+    color: #030A1B;
 }
