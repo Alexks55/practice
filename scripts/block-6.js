@@ -84,6 +84,7 @@ function validateForm() {
 }
 
 form.addEventListener('submit', (e) => {
+    console.log('Form submitted!');
     e.preventDefault();
     
     const { isValid, message } = validateForm();
