@@ -212,14 +212,6 @@
     color: #FFFFFF;
 }
 
-.modal-action-button:hover {
-    opacity: 0.6;
-}
-
-.modal-action-button.active {
-    opacity: 1;
-}
-
 .modal-checkbox-label {
     display: flex;
     align-items: center;
