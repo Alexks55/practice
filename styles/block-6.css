@@ -185,16 +185,13 @@
 }
 
 .modal-action-button {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-    min-height: 16px;
+    width: 126px;
+    height: 56px;
     background-color: #FFFFFF;
     border: 2px solid #2E6EFF;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.3s;
-    flex-shrink: 0;
     font-size: 16px;
     font-weight: 400;
     font-family: 'Poppins', sans-serif;
