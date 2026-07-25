@@ -41,26 +41,32 @@ function validateForm() {
     } else if (name.length > 14) {
         isValid = false;
         message = 'Максимум 14 символов в имени';
-    } else if (!phone) {
+    }
+    
+    if (!phone) {
         isValid = false;
         message = 'Введите телефон';
-    } else if (!email) {
+    }
+    
+    if (!email) {
         isValid = false;
         message = 'Введите email';
-    } else if (!checkbox.checked) {
+    }
+    
+    if (!checkbox.checked) {
         isValid = false;
         message = 'Подтвердите политику конфидициальности';
-    } else {
-        let actionSelected = false;
-        actionButtons.forEach(btn => {
-            if (btn.classList.contains('active')) {
-                actionSelected = true;
-            }
-        });
-        if (!actionSelected) {
-            isValid = false;
-            message = 'Выберите один из вариантов: Buy, Rent или Sell';
+    }
+    
+    let actionSelected = false;
+    actionButtons.forEach(btn => {
+        if (btn.classList.contains('active')) {
+            actionSelected = true;
         }
+    });
+    if (!actionSelected) {
+        isValid = false;
+        message = 'Выберите один из вариантов: Buy, Rent или Sell';
     }
     
     return { isValid, message };
