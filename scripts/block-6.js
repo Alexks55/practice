@@ -9,6 +9,10 @@ const emailInput = document.querySelector('.modal-overlay input[type="email"]');
 const checkbox = document.querySelector('.modal-checkbox');
 const errorMessage = document.getElementById('error-message');
 
+if (!errorMessage) {
+    console.error('Error message element not found');
+}
+
 function openModal() {
     modalOverlay.classList.add('active');
     if (phoneInput) {
@@ -92,12 +96,16 @@ form.addEventListener('submit', (e) => {
         actionButtons.forEach(btn => btn.classList.remove('active'));
         closeModal();
     } else {
-        errorMessage.textContent = message;
-        errorMessage.classList.add('visible');
+        if (errorMessage) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('visible');
+        }
         
         setTimeout(() => {
-            errorMessage.classList.remove('visible');
-            errorMessage.textContent = '';
+            if (errorMessage) {
+                errorMessage.classList.remove('visible');
+                errorMessage.textContent = '';
+            }
         }, 5000);
     }
 });
