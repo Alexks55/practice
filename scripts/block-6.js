@@ -7,6 +7,7 @@ const actionButtons = document.querySelectorAll('.modal-action-button');
 const nameInput = document.querySelector('.modal-overlay input[type="text"]');
 const emailInput = document.querySelector('.modal-overlay input[type="email"]');
 const checkbox = document.querySelector('.modal-checkbox');
+const errorMessage = document.getElementById('error-message');
 
 function openModal() {
     modalOverlay.classList.add('active');
@@ -78,7 +79,6 @@ form.addEventListener('submit', (e) => {
     const { isValid, message } = validateForm();
     
     if (isValid) {
-        alert('Форма отправлена успешно!');
         if (nameInput) nameInput.value = '';
         if (phoneInput) phoneInput.value = '';
         if (emailInput) emailInput.value = '';
@@ -86,7 +86,13 @@ form.addEventListener('submit', (e) => {
         actionButtons.forEach(btn => btn.classList.remove('active'));
         closeModal();
     } else {
-        alert(message);
+        errorMessage.textContent = message;
+        errorMessage.classList.add('visible');
+        
+        setTimeout(() => {
+            errorMessage.classList.remove('visible');
+            errorMessage.textContent = '';
+        }, 5000);
     }
 });
 
