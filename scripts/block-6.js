@@ -86,8 +86,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (form) {
         form.addEventListener('submit', (e) => {
-            console.log('Form submitted!');
+            console.log('Form submit event triggered');
             e.preventDefault();
+            e.stopPropagation();
+            console.log('Form submitted!');
             
             if (!modalOverlay) {
                 console.error('Modal overlay not found');
@@ -107,6 +109,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (errorMessage) {
                     errorMessage.textContent = message;
                     errorMessage.classList.add('visible');
+                    console.log('Error message:', message);
                 }
                 
                 setTimeout(() => {
@@ -116,6 +119,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 }, 5000);
             }
+        });
+    }
+    
+    const sendButton = document.querySelector('.block-6-button[type="submit"]');
+    if (sendButton) {
+        sendButton.addEventListener('click', (e) => {
+            console.log('Send button clicked');
         });
     }
 
