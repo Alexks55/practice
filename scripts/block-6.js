@@ -36,6 +36,11 @@ function validateForm() {
     let isValid = true;
     let message = '';
     
+    console.log('Name:', name, 'Length:', name.length);
+    console.log('Phone:', phone);
+    console.log('Email:', email);
+    console.log('Checkbox:', checkbox.checked);
+    
     if (!name) {
         isValid = false;
         message = 'Введите имя';
@@ -70,6 +75,7 @@ function validateForm() {
         message = 'Выберите один из вариантов: Buy, Rent или Sell';
     }
     
+    console.log('isValid:', isValid, 'message:', message);
     return { isValid, message };
 }
 
