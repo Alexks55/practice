@@ -149,6 +149,13 @@
     text-align: left;
 }
 
+.modal-overlay .block-6-input::placeholder {
+    color: #999;
+    opacity: 1;
+    padding-left: 0;
+    text-align: left;
+}
+
 .modal-overlay .block-6-input.phone-input {
     text-align: left;
 }
@@ -176,7 +183,6 @@
 .modal-overlay .block-6-input::placeholder {
     color: #999;
     opacity: 1;
-    padding-left: 16px;
     text-align: left;
 }
 
