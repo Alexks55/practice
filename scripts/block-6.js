@@ -35,23 +35,48 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function validateForm() {
-        const name = nameInput ? nameInput.value.trim() : '';
-        const phone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
-        const email = emailInput ? emailInput.value.trim() : '';
+        let error = null;
         
-        if (!name) return 'Введите имя';
-        if (name.length > 14) return 'Максимум 14 символов в имени';
-        if (!phone) return 'Введите телефон';
-        if (!email) return 'Введите email';
-        if (checkbox && !checkbox.checked) return 'Подтвердите политику конфидициальности';
+        if (nameInput) {
+            nameInput.classList.remove('error');
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('error');
+                error = 'Введите имя';
+            } else if (nameInput.value.trim().length > 14) {
+                nameInput.classList.add('error');
+                error = 'Максимум 14 символов в имени';
+            }
+        }
         
-        let actionSelected = false;
-        actionButtons.forEach(btn => {
-            if (btn.classList.contains('active')) actionSelected = true;
-        });
-        if (!actionSelected) return 'Выберите один из вариантов: Buy, Rent или Sell';
+        if (phoneInput) {
+            phoneInput.classList.remove('error');
+            if (!phoneInput.value.replace(/\D/g, '')) {
+                phoneInput.classList.add('error');
+                error = 'Введите телефон';
+            }
+        }
         
-        return null;
+        if (emailInput) {
+            emailInput.classList.remove('error');
+            if (!emailInput.value.trim()) {
+                emailInput.classList.add('error');
+                error = 'Введите email';
+            }
+        }
+        
+        if (checkbox && !checkbox.checked && !error) {
+            error = 'Подтвердите политику конфидициальности';
+        }
+        
+        if (!error) {
+            let actionSelected = false;
+            actionButtons.forEach(btn => {
+                if (btn.classList.contains('active')) actionSelected = true;
+            });
+            if (!actionSelected) error = 'Выберите один из вариантов: Buy, Rent или Sell';
+        }
+        
+        return error;
     }
 
     form.addEventListener('submit', function(e) {
