@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const form = document.querySelector('.block-6-form');
+    const form = document.querySelector('#modal-overlay .block-6-form');
     const modalOverlay = document.getElementById('modal-overlay');
     const modalClose = document.getElementById('modal-close');
     const contactButtons = document.querySelectorAll('.contact-btn, .leave-request-btn, .product-card-button');
