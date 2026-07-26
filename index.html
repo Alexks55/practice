@@ -355,7 +355,7 @@
             <h2 class="block-6-title">Get listed your home as a owner</h2>
             <p class="block-6-subtitle">Here is a list of the greatest real estate company slogans of all-time. These catchy slogans are followed by the Greatest Real Estate.</p>
             <form class="block-6-form">
-                <input type="email" class="block-6-input" placeholder="Enter email address" required>
+                <input type="email" class="block-6-input" placeholder="Enter email address">
                 <button type="submit" class="block-6-button">Subscribe</button>
             </form>
         </div>
@@ -371,13 +371,15 @@
                     </svg>
                 </button>
                 <form class="block-6-form">
-                    <div class="error-message" id="error-message"></div>
                     <label class="modal-label">Enter name</label>
                     <input type="text" class="block-6-input" placeholder="Enter name" maxlength="14">
+                    <div class="error-message name-error"></div>
                     <label class="modal-label">Enter phone</label>
                     <input type="tel" class="block-6-input phone-input" placeholder="+7 (___) ___-__-__" maxlength="18">
+                    <div class="error-message phone-error"></div>
                     <label class="modal-label">Enter email address</label>
                     <input type="email" class="block-6-input" placeholder="Enter email address">
+                    <div class="error-message email-error"></div>
                     <div class="modal-actions">
                         <button type="button" class="modal-action-button" data-type="buy">Buy</button>
                         <button type="button" class="modal-action-button" data-type="rent">Rent</button>

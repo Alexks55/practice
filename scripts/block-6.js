@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const nameInput = document.querySelector('.modal-overlay input[type="text"]');
     const emailInput = document.querySelector('.modal-overlay input[type="email"]');
     const checkbox = document.querySelector('.modal-checkbox');
-    const errorMessage = document.getElementById('error-message');
+    const nameError = document.querySelector('.name-error');
+    const phoneError = document.querySelector('.phone-error');
+    const emailError = document.querySelector('.email-error');
 
     function openModal() {
         modalOverlay.classList.add('active');
@@ -23,14 +25,17 @@ document.addEventListener('DOMContentLoaded', function() {
         modalOverlay.classList.remove('active');
     }
 
-    function showErrorMessage(message) {
-        if (errorMessage) {
-            errorMessage.textContent = message;
-            errorMessage.classList.add('visible');
-            setTimeout(() => {
-                errorMessage.classList.remove('visible');
-                errorMessage.textContent = '';
-            }, 5000);
+    function showError(element, message) {
+        if (element) {
+            element.textContent = message;
+            element.classList.add('visible');
+        }
+    }
+
+    function clearError(element) {
+        if (element) {
+            element.classList.remove('visible');
+            element.textContent = '';
         }
     }
 
@@ -38,33 +43,41 @@ document.addEventListener('DOMContentLoaded', function() {
         let error = null;
         
         if (nameInput) {
+            clearError(nameError);
             nameInput.classList.remove('error');
             if (!nameInput.value.trim()) {
                 nameInput.classList.add('error');
+                showError(nameError, 'Введите имя');
                 error = 'Введите имя';
             } else if (nameInput.value.trim().length > 14) {
                 nameInput.classList.add('error');
+                showError(nameError, 'Максимум 14 символов в имени');
                 error = 'Максимум 14 символов в имени';
             }
         }
         
         if (phoneInput) {
+            clearError(phoneError);
             phoneInput.classList.remove('error');
             if (!phoneInput.value.replace(/\D/g, '')) {
                 phoneInput.classList.add('error');
+                showError(phoneError, 'Введите телефон');
                 if (!error) error = 'Введите телефон';
             }
         }
         
         if (emailInput) {
+            clearError(emailError);
             emailInput.classList.remove('error');
             if (!emailInput.value.trim()) {
                 emailInput.classList.add('error');
+                showError(emailError, 'Введите email');
                 if (!error) error = 'Введите email';
             }
         }
         
         if (checkbox && !checkbox.checked && !error) {
+            showError(nameError, 'Подтвердите политику конфидициальности');
             error = 'Подтвердите политику конфидициальности';
         }
         
@@ -73,7 +86,10 @@ document.addEventListener('DOMContentLoaded', function() {
             actionButtons.forEach(btn => {
                 if (btn.classList.contains('active')) actionSelected = true;
             });
-            if (!actionSelected) error = 'Выберите один из вариантов: Buy, Rent или Sell';
+            if (!actionSelected) {
+                showError(nameError, 'Выберите один из вариантов: Buy, Rent или Sell');
+                error = 'Выберите один из вариантов: Buy, Rent или Sell';
+            }
         }
         
         return error;
@@ -85,8 +101,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const error = validateForm();
         
         if (error) {
-            showErrorMessage(error);
+            // Ошибки уже показаны функцией showError
         } else {
+            clearError(nameError);
+            clearError(phoneError);
+            clearError(emailError);
             if (nameInput) nameInput.value = '';
             if (phoneInput) phoneInput.value = '';
             if (emailInput) emailInput.value = '';
