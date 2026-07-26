@@ -155,19 +155,6 @@
     background-color: #fff5f5;
 }
 
-.modal-overlay .block-6-form .modal-label,
-.modal-overlay .block-6-form .block-6-input,
-.modal-overlay .block-6-form .error-message {
-    width: 100%;
-}
-
-.modal-overlay .block-6-input::placeholder {
-    color: #999;
-    opacity: 1;
-    padding-left: 0;
-    text-align: left;
-}
-
 .modal-overlay .block-6-input.phone-input {
     text-align: left;
 }
@@ -182,6 +169,28 @@
     flex-direction: column;
     gap: 8px;
     align-items: flex-start;
+}
+
+.modal-overlay .block-6-form .modal-label,
+.modal-overlay .block-6-form .block-6-input,
+.modal-overlay .block-6-form .error-message {
+    width: 100%;
+}
+
+.modal-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #030A1B;
+    margin-bottom: 8px;
+    text-align: left;
+    width: 100%;
+}
+
+.modal-overlay .block-6-input::placeholder {
+    color: #999;
+    opacity: 1;
+    padding-left: 0;
+    text-align: left;
 }
 
 .error-message {
@@ -199,21 +208,6 @@
     display: block;
 }
 
-.modal-label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #030A1B;
-    margin-bottom: 8px;
-    text-align: left;
-    width: 100%;
-}
-
-.modal-overlay .block-6-input::placeholder {
-    color: #999;
-    opacity: 1;
-    text-align: left;
-}
-
 .modal-actions {
     display: flex;
     gap: 12px;
@@ -223,33 +217,30 @@
 .modal-action-button {
     width: 126px;
     height: 56px;
-    background-color: #FFFFFF;
-    border: 2px solid #2E6EFF;
+    background-color: #2E6EFF;
+    border: none;
     border-radius: 4px;
     cursor: pointer;
-    transition: all 0.3s;
-    font-size: 16px;
-    font-weight: 400;
-    font-family: 'Poppins', sans-serif;
-    color: #2E6EFF;
+    transition: opacity 0.3s;
+    flex-shrink: 0;
+    opacity: 0.3;
     padding: 0;
     margin: 0;
 }
 
 .modal-action-button:hover {
-    opacity: 0.8;
+    opacity: 0.6;
 }
 
 .modal-action-button.active {
-    background-color: #2E6EFF;
-    color: #FFFFFF;
+    opacity: 1;
 }
 
 .modal-checkbox-label {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: 15px;
     color: #030A1B;
     margin-bottom: 16px;
     cursor: pointer;
