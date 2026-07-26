@@ -97,7 +97,7 @@
 .modal {
     background: #fff;
     border-radius: 10px;
-    width: 496px;
+    width: 460px;
     position: relative;
     transform: translateY(20px);
     transition: transform 0.3s ease;
@@ -108,14 +108,14 @@
 }
 
 .modal-content {
-    padding: 47px 47px 47px 47px;
+    padding: 40px 40px 40px 40px;
     text-align: left;
 }
 
 .modal-close {
     position: absolute;
     top: 32px;
-    right: 47px;
+    right: 32px;
     width: 24px;
     height: 24px;
     cursor: pointer;
