@@ -56,9 +56,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
-        e.stopPropagation();
-        console.log('Submit event!');
-        return false;
         
         const error = validateForm();
         
