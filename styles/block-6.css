@@ -114,7 +114,7 @@
 
 .modal-close {
     position: absolute;
-    top: 47px;
+    top: 32px;
     right: 47px;
     width: 24px;
     height: 24px;
@@ -138,6 +138,7 @@
     font-weight: 600;
     margin-bottom: 32px;
     text-align: center;
+    margin-top: 32px;
 }
 
 .modal-overlay .block-6-input {
