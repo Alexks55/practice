@@ -155,6 +155,12 @@
     background-color: #fff5f5;
 }
 
+.modal-overlay .block-6-form .modal-label,
+.modal-overlay .block-6-form .block-6-input,
+.modal-overlay .block-6-form .error-message {
+    width: 100%;
+}
+
 .modal-overlay .block-6-input::placeholder {
     color: #999;
     opacity: 1;
