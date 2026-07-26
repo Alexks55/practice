@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
             phoneInput.classList.remove('error');
             if (!phoneInput.value.replace(/\D/g, '')) {
                 phoneInput.classList.add('error');
-                error = 'Введите телефон';
+                if (!error) error = 'Введите телефон';
             }
         }
         
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
             emailInput.classList.remove('error');
             if (!emailInput.value.trim()) {
                 emailInput.classList.add('error');
-                error = 'Введите email';
+                if (!error) error = 'Введите email';
             }
         }
         
