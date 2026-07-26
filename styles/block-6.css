@@ -109,6 +109,7 @@
 
 .modal-content {
     padding: 47px 47px 47px 47px;
+    text-align: left;
 }
 
 .modal-close {
