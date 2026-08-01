@@ -279,3 +279,13 @@
     font-size: 14px;
     color: #030A1B;
 }
+
+.checkbox-text a {
+    color: #2E6EFF;
+    text-decoration: underline;
+    transition: color 0.3s;
+}
+
+.checkbox-text a:hover {
+    color: #1a5aff;
+}
