@@ -215,16 +215,22 @@ main {
         flex-direction: row;
         justify-content: space-between;
         padding: 0 20px;
+        max-width: 1200px;
     }
 
     .logo {
         margin-right: 0;
+        flex-shrink: 0;
     }
 
     .burger-menu {
         display: flex;
-        position: relative;
-        right: 0;
+        margin-left: auto;
+        margin-right: 20px;
+    }
+
+    #main-nav {
+        display: none;
     }
 
     #main-nav ul {
@@ -304,6 +310,10 @@ main {
     #main-nav ul li a.contact-btn {
         font-size: 16px;
         padding: 10px 24px;
+    }
+
+    .burger-menu {
+        margin-right: 20px;
     }
 
     .contact-btn {
