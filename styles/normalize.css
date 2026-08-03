@@ -223,6 +223,8 @@ main {
 
     .burger-menu {
         display: flex;
+        position: relative;
+        right: 0;
     }
 
     #main-nav ul {
@@ -255,9 +257,13 @@ main {
         padding: 12px 30px;
     }
 
+    main {
+        padding-top: 20px;
+    }
+
     .hero-content {
         flex-direction: column;
-        gap: 40px;
+        gap: 30px;
         padding: 0 20px;
     }
 

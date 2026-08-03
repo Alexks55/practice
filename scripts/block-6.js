@@ -38,9 +38,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const nameError = document.querySelector('.name-error');
     const phoneError = document.querySelector('.phone-error');
     const emailError = document.querySelector('.email-error');
+    const successModalOverlay = document.getElementById('success-modal-overlay');
+    const successModalClose = document.querySelector('.success-modal-close');
+    const subscribeForm = document.querySelector('.block-6-content .block-6-form');
+    const subscribeInput = document.querySelector('.block-6-content .block-6-input');
 
     function openModal() {
         modalOverlay.classList.add('active');
+        successModalOverlay.classList.remove('active');
         if (phoneInput) phoneInput.value = '';
         if (nameInput) nameInput.value = '';
         if (emailInput) emailInput.value = '';
@@ -76,20 +81,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 nameInput.classList.add('error');
                 showError(nameError, 'Введите имя');
                 error = 'Введите имя';
-            } else if (nameInput.value.trim().length > 14) {
+            } else if (nameInput.value.trim().length > 64) {
                 nameInput.classList.add('error');
-                showError(nameError, 'Максимум 14 символов в имени');
-                error = 'Максимум 14 символов в имени';
+                showError(nameError, 'Максимум 64 символа');
+                error = 'Максимум 64 символа';
             }
         }
         
         if (phoneInput) {
             clearError(phoneError);
             phoneInput.classList.remove('error');
-            if (!phoneInput.value.replace(/\D/g, '')) {
+            const digits = phoneInput.value.replace(/\D/g, '');
+            if (digits.length < 11) {
                 phoneInput.classList.add('error');
-                showError(phoneError, 'Введите телефон');
-                if (!error) error = 'Введите телефон';
+                showError(phoneError, 'Введите полный номер телефона');
+                if (!error) error = 'Введите полный номер телефона';
             }
         }
         
@@ -104,8 +110,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         if (checkbox && !checkbox.checked && !error) {
-            showError(nameError, 'Подтвердите политику конфидициальности');
-            error = 'Подтвердите политику конфидициальности';
+            showError(nameError, 'Подтвердите политику конфиденциальности');
+            error = 'Подтвердите политику конфиденциальности';
         }
         
         if (!error) {
@@ -114,9 +120,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (btn.classList.contains('active')) actionSelected = true;
             });
             if (!actionSelected) {
-                showError(nameError, 'Выберите один из вариантов: Buy, Rent или Sell');
-                error = 'Выберите один из вариантов: Buy, Rent или Sell';
+                showError(nameError, 'Выберите один из вариантов: Купить, Снять или Продать');
+                error = 'Выберите один из вариантов: Купить, Снять или Продать';
             }
+        }
+        
+        if (error) {
+        } else {
+            modalOverlay.classList.remove('active');
+            successModalOverlay.classList.add('active');
         }
         
         return error;
@@ -128,23 +140,16 @@ document.addEventListener('DOMContentLoaded', function() {
         const error = validateForm();
         
         if (error) {
-            // Ошибки уже показаны функцией showError
         } else {
-            clearError(nameError);
-            clearError(phoneError);
-            clearError(emailError);
-            if (nameInput) nameInput.value = '';
-            if (phoneInput) phoneInput.value = '';
-            if (emailInput) emailInput.value = '';
-            if (checkbox) checkbox.checked = false;
-            actionButtons.forEach(btn => btn.classList.remove('active'));
-            closeModal();
+            modalOverlay.classList.remove('active');
+            successModalOverlay.classList.add('active');
         }
     });
 
     contactButtons.forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
+            e.stopPropagation();
             openModal();
         });
     });
@@ -161,6 +166,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
             closeModal();
         }
+        if (e.key === 'Escape' && successModalOverlay && successModalOverlay.classList.contains('active')) {
+            successModalOverlay.classList.remove('active');
+        }
     });
 
     actionButtons.forEach(btn => {
@@ -169,6 +177,16 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.classList.add('active');
         });
     });
+
+    if (subscribeForm) {
+        subscribeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (subscribeInput && subscribeInput.value.trim()) {
+                successModalOverlay.classList.add('active');
+                subscribeInput.value = '';
+            }
+        });
+    }
 
     if (phoneInput) {
         phoneInput.addEventListener('input', function(e) {
@@ -180,6 +198,20 @@ document.addEventListener('DOMContentLoaded', function() {
             if (value.length > 6) formatted += '-' + value.substring(6, 8);
             if (value.length > 8) formatted += '-' + value.substring(8, 10);
             e.target.value = formatted;
+        });
+    }
+
+    if (successModalClose) {
+        successModalClose.addEventListener('click', function() {
+            successModalOverlay.classList.remove('active');
+        });
+    }
+
+    if (successModalOverlay) {
+        successModalOverlay.addEventListener('click', function(e) {
+            if (e.target === successModalOverlay) {
+                successModalOverlay.classList.remove('active');
+            }
         });
     }
 });
