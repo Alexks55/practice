@@ -115,5 +115,122 @@
 }
 
 .review-dot.active {
-  background-color: #007BFF;
+    background-color: #007BFF;
+}
+
+@media (max-width: 1170px) {
+    .reviews-title {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .reviews-subtitle {
+        font-size: 32px;
+    }
+
+    .reviews-header {
+        margin-bottom: 40px;
+    }
+
+    .reviews-wrapper {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .review-card {
+        width: 400px;
+        height: auto;
+        min-height: 220px;
+        position: relative;
+        padding: 25px;
+    }
+
+    .review-avatar {
+        width: 50px;
+        height: 50px;
+        left: 25px;
+        top: 25px;
+    }
+
+    .review-author {
+        font-size: 18px;
+        left: 86px;
+        top: 25px;
+    }
+
+    .review-role {
+        font-size: 14px;
+        left: 86px;
+        top: 55px;
+    }
+
+    .review-text {
+        font-size: 14px;
+        left: 86px;
+        top: 85px;
+        max-width: 280px;
+        position: absolute;
+    }
+}
+
+@media (max-width: 768px) {
+    .reviews {
+        padding: 60px 0;
+    }
+
+    .reviews-title {
+        font-size: 12px;
+    }
+
+    .reviews-subtitle {
+        font-size: 24px;
+    }
+
+    .reviews-header {
+        margin-bottom: 30px;
+    }
+
+    .reviews-wrapper {
+        padding: 0;
+    }
+
+    .review-card {
+        width: 300px;
+        padding: 20px;
+    }
+
+    .review-avatar {
+        width: 40px;
+        height: 40px;
+        left: 20px;
+        top: 20px;
+    }
+
+    .review-author {
+        font-size: 16px;
+        left: 71px;
+        top: 20px;
+    }
+
+    .review-role {
+        font-size: 13px;
+        left: 71px;
+        top: 48px;
+    }
+
+    .review-text {
+        font-size: 13px;
+        left: 71px;
+        top: 75px;
+        max-width: 200px;
+    }
+
+    .reviews-dots {
+        margin-top: 30px;
+    }
+
+    .review-dot {
+        width: 10px;
+        height: 10px;
+    }
 }

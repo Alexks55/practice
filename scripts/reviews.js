@@ -3,9 +3,23 @@ document.addEventListener('DOMContentLoaded', function() {
     const dots = document.querySelectorAll('.review-dot');
     
     let currentIndex = 0;
-    const cardsPerSlide = 2;
-    const slideWidth = 558 + 30;
-    const slideStep = slideWidth * cardsPerSlide;
+    
+    function getCardsPerSlide() {
+        return window.innerWidth <= 768 ? 1 : 2;
+    }
+    
+    function getCardWidth() {
+        if (window.innerWidth <= 768) return 300;
+        if (window.innerWidth <= 1170) return 400;
+        return 558;
+    }
+    
+    function getMarginRight() {
+        return 30;
+    }
+    
+    const slideWidth = getCardWidth() + getMarginRight();
+    const slideStep = slideWidth * getCardsPerSlide();
     
     function updateSlider() {
         const offset = -currentIndex * slideStep;
@@ -18,7 +32,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function getSlideCount() {
-        return Math.ceil(8 / cardsPerSlide);
+        const totalCards = 8;
+        return Math.ceil(totalCards / getCardsPerSlide());
     }
 
     function nextSlide() {
@@ -81,6 +96,49 @@ document.addEventListener('DOMContentLoaded', function() {
         if (currentOffset < initialOffset - threshold) nextSlide();
         else if (currentOffset > initialOffset + threshold) prevSlide();
         else updateSlider();
+    });
+
+    reviewsSlider.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        const transform = reviewsSlider.style.transform || 'translateX(0px)';
+        initialOffset = parseInt(transform.match(/-?\d+/)?.[0] || 0);
+        reviewsSlider.style.transition = 'none';
+    }, { passive: true });
+
+    reviewsSlider.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        currentX = e.touches[0].clientX;
+        reviewsSlider.style.transform = `translateX(${initialOffset + (currentX - startX)}px)`;
+    }, { passive: false });
+
+    reviewsSlider.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        const currentTransform = reviewsSlider.style.transform || 'translateX(0px)';
+        const currentOffset = parseInt(currentTransform.match(/-?\d+/)?.[0] || 0);
+        const threshold = slideStep / 2;
+        
+        if (currentOffset < initialOffset - threshold) nextSlide();
+        else if (currentOffset > initialOffset + threshold) prevSlide();
+        else updateSlider();
+    });
+    
+    window.addEventListener('resize', () => {
+        const newCardsPerSlide = getCardsPerSlide();
+        const newSlideStep = slideWidth * newCardsPerSlide;
+        
+        currentIndex = Math.min(currentIndex, getSlideCount() - 1);
+        
+        reviewsSlider.style.transition = 'none';
+        const offset = -currentIndex * newSlideStep;
+        reviewsSlider.style.transform = `translateX(${offset}px)`;
+        
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
     });
     
     updateSlider();

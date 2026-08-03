@@ -73,3 +73,50 @@
         font-size: 16px;
     }
 }
+
+@media (max-width: 1170px) {
+    .privacy-main {
+        padding: 60px 100px;
+    }
+
+    .privacy-title {
+        font-size: 44px;
+    }
+
+    .privacy-section-title {
+        font-size: 24px;
+    }
+
+    .privacy-paragraph {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .privacy-main {
+        padding: 40px 20px;
+    }
+
+    .privacy-title {
+        font-size: 32px;
+        margin-bottom: 16px;
+    }
+
+    .privacy-text-block {
+        margin-bottom: 40px;
+    }
+
+    .privacy-section {
+        margin-bottom: 32px;
+    }
+
+    .privacy-section-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .privacy-paragraph {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}

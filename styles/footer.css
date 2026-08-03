@@ -22,3 +22,26 @@ footer p {
     align-items: center;
     justify-content: center;
 }
+
+@media (max-width: 1170px) {
+    footer {
+        height: auto;
+        padding: 40px 20px;
+    }
+
+    footer p {
+        width: 100%;
+        height: auto;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 20px;
+    }
+
+    footer p {
+        font-size: 14px;
+    }
+}
