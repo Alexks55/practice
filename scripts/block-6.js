@@ -1,4 +1,31 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const burgerMenu = document.getElementById('burger-menu');
+    const mainNav = document.getElementById('main-nav');
+    const navLinks = mainNav ? mainNav.querySelectorAll('a') : [];
+    
+    if (burgerMenu && mainNav) {
+        burgerMenu.addEventListener('click', function() {
+            burgerMenu.classList.toggle('active');
+            mainNav.querySelector('ul').classList.toggle('active');
+            document.body.style.overflow = burgerMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.hash && this.hash !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.hash);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+                burgerMenu.classList.remove('active');
+                mainNav.querySelector('ul').classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+    }
+    
     const form = document.querySelector('#modal-overlay .block-6-form');
     const modalOverlay = document.getElementById('modal-overlay');
     const modalClose = document.getElementById('modal-close');
