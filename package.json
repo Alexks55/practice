@@ -1,0 +1,17 @@
+{
+  "name": "rubyhome",
+  "version": "1.0.0",
+  "description": "RubyHome — Найдите идеальное жильё",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo \"No build required - static site\"",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
