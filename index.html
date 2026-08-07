@@ -21,21 +21,21 @@
 <body>
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="images/logo.svg" alt="Logo">
+            <a href="index.html" class="logo" aria-label="RubyHome — На главную">
+                <img src="images/logo.svg" alt="RubyHome" width="182" height="45">
             </a>
-            <button class="burger-menu" id="burger-menu" aria-label="Меню">
+            <button class="burger-menu" id="burger-menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <nav id="main-nav">
+            <nav id="main-nav" role="navigation" aria-label="Главная навигация">
                 <ul>
                     <li><a href="index.html" class="home-btn">Главная</a></li>
-                    <li><a href="index.html#properties">Недвижимость</a></li>
-                    <li><a href="index.html#about">О нас</a></li>
-                    <li><a href="index.html#reviews">Отзывы</a></li>
-                    <li><a href="index.html#contact" class="contact-btn">Связаться</a></li>
+                    <li><a href="#properties" class="nav-link">Недвижимость</a></li>
+                    <li><a href="#about" class="nav-link">О нас</a></li>
+                    <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                    <li><a href="#contact" class="contact-btn">Связаться</a></li>
                 </ul>
             </nav>
         </div>
@@ -46,204 +46,204 @@
                 <div class="hero-text">
                     <h1 class="hero-title">Найдите идеальное жильё для всей семьи</h1>
                     <p class="hero-subtitle">Покупка дома — это опыт, меняющий жизнь, поэтому и ваш агент по недвижимости должен менять жизни</p>
-                    <a href="javascript:void(0)" class="leave-request-btn">Оставить заявку</a>
+                    <a href="#modal-overlay" class="leave-request-btn">Оставить заявку</a>
                 </div>
                 <div class="hero-image">
-                    <img src="images/image.png" alt="Hero image">
+                    <img src="images/image.png" alt="Современный дом" width="500" height="400" loading="eager" decoding="async">
                     </div>
                 </div>
                 </div>
             </div>
         </div>
     </section>
-    <section class="product-cards">
+        <section class="product-cards" id="properties">
         <div class="product-cards-content">
             <h2 class="product-cards-title">Наши объекты</h2>
             <div class="product-cards-list">
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122.png" alt="Product 1" class="product-card-image">
+                    <img src="images/cart/Rectangle 122.png" alt="Современная вилла" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Современная вилла</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>4</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$1,299,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122-1.png" alt="Product 2" class="product-card-image">
+                    <img src="images/cart/Rectangle 122-1.png" alt="Городская квартира" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Городская квартира</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$899,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122-2.png" alt="Product 3" class="product-card-image">
+                    <img src="images/cart/Rectangle 122-2.png" alt="Уютный коттедж" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Уютный коттедж</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>3</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$649,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122-3.png" alt="Product 4" class="product-card-image">
+                    <img src="images/cart/Rectangle 122-3.png" alt="Дом на побережье" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Дом на побережье</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>3</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>5</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$2,499,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122-4.png" alt="Product 5" class="product-card-image">
+                    <img src="images/cart/Rectangle 122-4.png" alt="Горное шале" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Горное шале</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$475,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/cart/Rectangle 122-5.png" alt="Product 6" class="product-card-image">
+                    <img src="images/cart/Rectangle 122-5.png" alt="Элитная квартира" class="product-card-image" loading="lazy" decoding="async">
                     <div class="product-card-info">
                         <h3 class="product-card-title">Элитная квартира</h3>
                         <p class="product-card-address">
-                            <img src=".gigacode_vsc/img/01.svg" alt="Location" class="product-card-address-icon">
+                            <img src="images/icons/location.svg" alt="" class="product-card-address-icon">
                             Краснодар
                         </p>
                         <div class="product-card-bottom-row">
                             <div class="product-card-features">
                                 <div class="product-card-feature product-card-feature-bath">
-                                    <img src=".gigacode_vsc/img/Group 290.svg" alt="Bathrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bathroom.svg" alt="" class="product-card-feature-icon">
                                     <span>2</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-kitchen">
-                                    <img src=".gigacode_vsc/img/Group 292.svg" alt="Kitchens" class="product-card-feature-icon">
+                                    <img src="images/icons/kitchen.svg" alt="" class="product-card-feature-icon">
                                     <span>1</span>
                                 </div>
                                 <div class="product-card-feature product-card-feature-bedroom">
-                                    <img src=".gigacode_vsc/img/Group 312.svg" alt="Bedrooms" class="product-card-feature-icon">
+                                    <img src="images/icons/bedroom.svg" alt="" class="product-card-feature-icon">
                                     <span>3</span>
                                 </div>
                             </div>
                             <p class="product-card-price">$1,150,000</p>
                         </div>
                         <div class="product-card-actions">
-                            <a href="javascript:void(0)" class="product-card-button">Оставить заявку</a>
+                            <a href="#modal-overlay" class="product-card-button">Оставить заявку</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <section class="featured-property">
+    <section class="featured-property" id="about">
         <div class="featured-property-content">
             <h1 class="featured-property-title">Рекомендуемые объекты</h1>
             <h2 class="featured-property-subtitle">Недвижимость — это конкурентная сфера. Но с ростом числа покупателей, приобретающих жильё через агентов и брокеров, есть много возможностей</h2>
@@ -251,47 +251,47 @@
                 <div class="featured-property-benefits-left">
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/Group.svg" alt="Безопасная оплата">
+                            <img src="images/benefits/payment.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Безопасная оплата</h3>
                         <p class="benefit-card-subtitle">100% безопасные сделки</p>
                     </div>
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/Group-1.svg" alt="Лучшие цены">
+                            <img src="images/benefits/prices.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Лучшие цены</h3>
                         <p class="benefit-card-subtitle">Гарантия самых низких цен</p>
                     </div>
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/Group-2.svg" alt="Поддержка клиентов">
+                            <img src="images/benefits/support.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Поддержка клиентов</h3>
                         <p class="benefit-card-subtitle">Круглосуточная поддержка</p>
                     </div>
                 </div>
                 <div class="featured-property-image">
-                    <img src="images/Rectangle 134.png" alt="Рекомендуемый объект" class="featured-property-img">
+                    <img src="images/Rectangle 134.png" alt="Рекомендуемый объект" class="featured-property-img" loading="lazy" decoding="async">
                 </div>
                 <div class="featured-property-benefits-right">
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/Group-3.svg" alt="Быстрая доставка">
+                            <img src="images/benefits/delivery.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Быстрая доставка</h3>
                         <p class="benefit-card-subtitle">Быстрая доставка по всему миру</p>
                     </div>
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/Group-4.svg" alt="Лёгкий возврат">
+                            <img src="images/benefits/return.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Лёгкий возврат</h3>
                         <p class="benefit-card-subtitle">Возврат в течение 30 дней</p>
                     </div>
                     <div class="benefit-card">
                         <div class="benefit-card-icon">
-                            <img src=".gigacode_vsc/img/propeerty/surface1.svg" alt="Проверенные товары">
+                            <img src="images/benefits/quality.svg" alt="" class="benefit-icon">
                         </div>
                         <h3 class="benefit-card-title">Проверенные товары</h3>
                         <p class="benefit-card-subtitle">Товары с гарантией качества</p>
