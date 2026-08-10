@@ -386,10 +386,4 @@
     .block-6 {
         display: none;
     }
-}@media (max-width: 768px) {
-    .block-6 {
-        padding: 40px 20px;
-    }
-
-    .block-6-content {
-        padding: 30px 40px 0;
+}
